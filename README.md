@@ -10,7 +10,7 @@ ISE-201 Web Teknolojileri dönem ödevi.
 - **Adım 0:** GitHub'da `webtek-ilan-panosu` deposunu açtım, içine yalnızca başlığı olan bir `index.html` koyup GitHub Pages'te yayına aldım.
 - **Adım 1:** Sayfanın iskeletini `header`, `nav`, `main`, iki `section` ve `footer` ile kurdum. Menüdeki bağlantılar bölümlerin id'lerine gidiyor.
 - **Adım 2:** Başvuru formunu ekledim. Zorunlu alanları `required`, e-posta ve bağlantıyı `type`, telefonu `pattern="05[0-9]{9}"` ile tarayıcı doğruluyor. `form.js` gönderimde sayfanın yenilenmesini engelliyor, "Başvurunuz alındı." yazıp formu temizliyor.
-- **Adım 3:** `stil.css` dosyasında renkleri CSS değişkenleriyle tanımladım. Tonum 60 (numaramın son 3 hanesi 060); ana renk `hsl(var(--ton) 60% 35%)` ile bu tondan üretiliyor, diğer tonlar da aynı `--ton` değerine bağlı.
+- **Adım 3:** `stil.css` dosyasında renkleri CSS değişkenleriyle tanımladım. Tonum 60; ana renk `hsl(var(--ton) 60% 35%)` ile bu tondan üretiliyor, diğer tonlar da aynı `--ton` değerine bağlı.
 - **Adım 4:** İlan listesini `repeat(auto-fit, minmax(280px, 1fr))` ile Grid yaptım. Telefonda tek sütun, geniş ekranda üç sütun oluyor.
 - **Adım 5:** `app.js`'teki iki boşluğu doldurdum: yanıt `ok` değilse durum koduyla hata fırlatılıyor, gövde `await yanit.json()` ile okunuyor. `ilanlar.json`'a id'si 9 ve 10 olan iki uydurma ilan ekledim.
 - **Adım 6:** Alan seçim kutusu (`#alan`) ve arama kutusu (`#arama`) birlikte çalışıyor; ikisi de `filter` zincirinde uygulanıyor. Hiç ilan kalmazsa durum `bos` oluyor.

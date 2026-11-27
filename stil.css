@@ -1,5 +1,5 @@
 :root {
-  --ton: 60; /* öğrenci numaramın son 3 hanesi: 060 → 60 */
+  --ton: 60; /* öğrenci numaramdan gelen ton */
   --ana: hsl(var(--ton) 60% 35%);
   --ana-koyu: hsl(var(--ton) 60% 22%);
   --ana-acik: hsl(var(--ton) 55% 92%);
