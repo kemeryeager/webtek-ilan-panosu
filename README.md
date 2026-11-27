@@ -7,16 +7,16 @@ ISE-201 Web Teknolojileri dönem ödevi.
 
 ## Adımlar
 
-- **Adım 0:** GitHub'da `webtek-ilan-panosu` deposunu açtım, içine yalnızca başlığı olan bir `index.html` koyup GitHub Pages'te yayına aldım.
-- **Adım 1:** Sayfanın iskeletini `header`, `nav`, `main`, iki `section` ve `footer` ile kurdum. Menüdeki bağlantılar bölümlerin id'lerine gidiyor.
-- **Adım 2:** Başvuru formunu ekledim. Zorunlu alanları `required`, e-posta ve bağlantıyı `type`, telefonu `pattern="05[0-9]{9}"` ile tarayıcı doğruluyor. `form.js` gönderimde sayfanın yenilenmesini engelliyor, "Başvurunuz alındı." yazıp formu temizliyor.
-- **Adım 3:** `stil.css` dosyasında renkleri CSS değişkenleriyle tanımladım. Tonum 60; ana renk `hsl(var(--ton) 60% 35%)` ile bu tondan üretiliyor, diğer tonlar da aynı `--ton` değerine bağlı.
-- **Adım 4:** İlan listesini `repeat(auto-fit, minmax(280px, 1fr))` ile Grid yaptım. Telefonda tek sütun, geniş ekranda üç sütun oluyor.
-- **Adım 5:** `app.js`'teki iki boşluğu doldurdum: yanıt `ok` değilse durum koduyla hata fırlatılıyor, gövde `await yanit.json()` ile okunuyor. `ilanlar.json`'a id'si 9 ve 10 olan iki uydurma ilan ekledim.
-- **Adım 6:** Alan seçim kutusu (`#alan`) ve arama kutusu (`#arama`) birlikte çalışıyor; ikisi de `filter` zincirinde uygulanıyor. Hiç ilan kalmazsa durum `bos` oluyor.
-- **Adım 7:** Her karta "Listeme ekle / Listemden çıkar" düğmesi koydum. Liste `localStorage`'da `basvuracaklarim` anahtarıyla id dizisi olarak saklanıyor; `dataset`'ten gelen id'yi `Number()` ile sayıya çeviriyorum. Tıklamaları `#ilanlar` üzerinde tek dinleyiciyle (olay delegasyonu) yakalıyorum.
-- **Adım 8:** Veriyi getiren kodu `veri.js` modülüne taşıdım, `app.js` onu `import` ile alıyor ve sayfaya `type="module"` ile bağlı.
+- **Adım 0:** GitHub'da depoyu açıp bilgisayarıma klonladım. İçine sadece başlığı olan bir index.html koyup gönderdim, sonra Pages'i açtım ve site yayına girdi.
+- **Adım 1:** Sayfayı header, nav, main, iki section ve footer ile böldüm. Menüdeki "İlanlar" ve "Başvuru" bağlantıları bölümlerin id'lerine gittiği için tıklayınca sayfa o kısma iniyor.
+- **Adım 2:** Başvuru formunu ekledim. Boş alanı, yanlış e-postayı, https'siz bağlantıyı ve 05 ile başlamayan telefonu tarayıcı kendisi yakalıyor; telefonda ne beklendiğini title yazısı söylüyor. form.js gönderince sayfanın yenilenmesini durduruyor, "Başvurunuz alındı." yazıp formu boşaltıyor.
+- **Adım 3:** stil.css'te renkleri değişkenlerle tanımladım. Tonum 60, ana renk bu sayıdan hsl ile üretiliyor; --ton'u değiştirince sitenin bütün renkleri birlikte değişiyor.
+- **Adım 4:** İlan listesini Grid yaptım. auto-fit ve minmax sayesinde ekran daraldıkça sütunlar kendiliğinden alt satıra iniyor: telefonda tek sütun, geniş ekranda üç sütun.
+- **Adım 5:** app.js'teki iki boşluğu doldurdum: yanıt başarılı değilse durum koduyla hata fırlatılıyor, başarılıysa gövde JSON olarak okunuyor. ilanlar.json'a 9 ve 10 numaralı iki uydurma ilan ekledim.
+- **Adım 6:** Alan seçimi ve arama kutusu ekledim. İkisi aynı anda süzüyor, arama büyük/küçük harfe bakmıyor. Hiç ilan kalmazsa sayfa "Gösterilecek ilan yok." diyor.
+- **Adım 7:** Her karta "Listeme ekle" düğmesi koydum. Seçtiğim ilanların id'leri localStorage'da basvuracaklarim anahtarıyla dizi olarak duruyor, sayfayı yenileyince kaybolmuyor. dataset id'yi metin olarak verdiği için Number() ile sayıya çeviriyorum. Tıklamaları kartlarda tek tek değil, listenin kendisinde tek dinleyiciyle yakalıyorum.
+- **Adım 8:** Veriyi getiren fonksiyonu veri.js'e taşıdım. app.js onu import ile alıyor, sayfaya da type="module" ile bağlı.
 
 ## Yapay zekâ kullanımı
 
-Kodu Claude Code (Anthropic) ile adım adım yazdım; her adımın kodu ve neden öyle yazıldığı bana açıklandı. Commit mesajlarındaki "Co-Authored-By: Claude" satırı da bunu gösteriyor.
+Kodu Claude Code ile adım adım yazdırdım; her adımda ne yapıldığı ve neden öyle yapıldığı bana açıklandı.
