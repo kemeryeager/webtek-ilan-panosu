@@ -69,6 +69,31 @@ a {
   color: var(--ana);
 }
 
+/* İlanlar başlığı ve sayaç yan yana */
+.bolum-basi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 3px solid var(--ana);
+  margin-bottom: 1rem;
+}
+
+.bolum-basi h2 {
+  border-bottom: 0;
+  margin-bottom: 0.25rem;
+}
+
+#liste-sayisi {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ana-acik);
+  color: var(--ana-koyu);
+  font-weight: 600;
+}
+
 /* Süzgeç ve arama */
 .denetimler {
   display: flex;
@@ -131,6 +156,23 @@ a {
 .kart p:nth-of-type(2) {
   font-size: 0.9rem;
   color: var(--soluk);
+}
+
+/* Düğme kartın en altına yapışsın (kartlar farklı uzunlukta olsa da hizalı) */
+.kart .basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Listedeki kart vurgulu, düğmesi ters renkli */
+.kart.listede {
+  background: var(--ana-acik);
+}
+
+.kart.listede .basvur {
+  background: var(--yuzey);
+  color: var(--ana-koyu);
+  box-shadow: inset 0 0 0 2px var(--ana);
 }
 
 /* Form */
