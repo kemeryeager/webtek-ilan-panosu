@@ -69,6 +69,31 @@ a {
   color: var(--ana);
 }
 
+/* Süzgeç ve arama */
+.denetimler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.denetimler p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  flex: 1 1 14rem;
+}
+
+#durum {
+  color: var(--soluk);
+}
+
+#durum[data-durum="hata"] {
+  color: var(--hata);
+  font-weight: 600;
+}
+
 /* İlan ızgarası: her sütun en az 280px. Sığmayınca kendiliğinden alt satıra kırılır.
    375px telefonda tek sütun, 1200px ekranda üç sütun olur. */
 #ilanlar {

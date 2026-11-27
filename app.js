@@ -44,6 +44,25 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
+// Alan süzgecini ve aramayı birlikte uygular, kalanları çizer.
+// "tr" yereli büyük İ / I harflerini doğru küçültür (İş → iş).
+function suz() {
+  const secilenAlan = $("#alan").value;
+  const aranan = $("#arama").value.trim().toLocaleLowerCase("tr");
+
+  const sonuc = ilanlar
+    .filter((ilan) => secilenAlan === "" || ilan.alan === secilenAlan)
+    .filter((ilan) =>
+      ilan.pozisyon.toLocaleLowerCase("tr").includes(aranan) ||
+      ilan.firma.toLocaleLowerCase("tr").includes(aranan)
+    );
+
+  ciz(sonuc);
+}
+
+$("#alan").addEventListener("change", suz);
+$("#arama").addEventListener("input", suz);
+
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -58,7 +77,7 @@ async function baslat() {
 
     ilanlar = await yanit.json(); // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
 
-    ciz(ilanlar);
+    suz(); // süzgeçte bir seçim varsa onu da hesaba katarak çizer
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
