@@ -69,6 +69,45 @@ a {
   color: var(--ana);
 }
 
+/* İlan ızgarası: her sütun en az 280px. Sığmayınca kendiliğinden alt satıra kırılır.
+   375px telefonda tek sütun, 1200px ekranda üç sütun olur. */
+#ilanlar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-top: 5px solid var(--ana);
+  border-radius: var(--yaricap);
+  padding: 1rem;
+}
+
+.kart h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.kart p {
+  margin: 0 0 0.5rem;
+}
+
+.kart p:nth-of-type(1) {
+  font-weight: 600;
+}
+
+.kart p:nth-of-type(2) {
+  font-size: 0.9rem;
+  color: var(--soluk);
+}
+
 /* Form */
 form {
   max-width: 34rem;
